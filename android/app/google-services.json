@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "900947558729",
+    "project_id": "shoppingapp-aa148",
+    "storage_bucket": "shoppingapp-aa148.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900947558729:android:14fc30d7788aa11e425a98",
+        "android_client_info": {
+          "package_name": "com.example.shoppingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn-aYMemNqDtEBi05ydshlLYW_8TUftO0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
