@@ -43,7 +43,7 @@ class _HomeState extends State<Home> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20.0),
                     child: Image.asset('assets/images/boy.jpg',
-                        width: 50.0, height: 50.0, fit: BoxFit.cover),
+                        width: 40.0, height: 40.0, fit: BoxFit.cover),
                   ),
                 ],
               ),
@@ -66,7 +66,7 @@ class _HomeState extends State<Home> {
                 ),
               ),
               const SizedBox(
-                height: 15.0,
+                height: 10.0,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -260,9 +260,9 @@ class _HomeState extends State<Home> {
                             )
                           ],
                         )),
-                         const SizedBox(
-                height: 20,
-              ),
+                    const SizedBox(
+                      height: 20,
+                    ),
                   ],
                 ),
               )

@@ -1,6 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:shoppingapp/admin/add_product.dart';
+import 'package:shoppingapp/admin/admin_login.dart';
 import 'package:shoppingapp/pages/bottom_navigation.dart';
 import 'package:shoppingapp/pages/home.dart';
 import 'package:shoppingapp/pages/signup.dart';
@@ -38,6 +40,6 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
         ),
-        home: Signup());
+        home: AddProduct());
   }
 }

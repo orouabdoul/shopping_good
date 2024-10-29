@@ -1,5 +1,8 @@
+import 'package:random_string/random_string.dart';
 import 'package:shoppingapp/pages/bottom_navigation.dart';
 import 'package:shoppingapp/pages/login.dart';
+import 'package:shoppingapp/services/database.dart';
+import 'package:shoppingapp/services/shared_pref.dart';
 import 'package:shoppingapp/widget/support_widget.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -34,6 +37,20 @@ class _SignupState extends State<Signup> {
                 Text('Registered successfully', style: TextStyle(fontSize: 16)),
           ),
         );
+        String Id = randomAlphaNumeric(10);
+        await SharedPrefService.saveUserEmail(emailController.text);
+        await SharedPrefService.saveUserId(Id);
+        await SharedPrefService.saveUserName(nameController.text);
+        await SharedPrefService.saveUserImage(
+            "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png");
+        Map<String, String> userInfoMap = {
+          "name": nameController.text,
+          "email": emailController.text,
+          "id": Id,
+          "image":
+              "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        };
+        await DatabaseService().addUserDetail(userInfoMap, Id);
         Navigator.push(context,
             MaterialPageRoute(builder: (context) => const BottomNavigation()));
       } on FirebaseAuthException catch (e) {
