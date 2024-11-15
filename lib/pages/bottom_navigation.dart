@@ -22,7 +22,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
 
   @override
   void initState() {
-    HomePage = Home();
+    HomePage = const Home();
     OrderPage = Order();
     ProfilePage = Profile();
 

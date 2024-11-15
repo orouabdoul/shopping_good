@@ -260,12 +260,10 @@ class _HomeState extends State<Home> {
                             )
                           ],
                         )),
-                    const SizedBox(
-                      height: 20,
-                    ),
                   ],
                 ),
-              )
+              ),
+              const SizedBox(height: 30),
             ],
           ),
         ),
@@ -276,27 +274,30 @@ class _HomeState extends State<Home> {
 
 class CategotyTitle extends StatelessWidget {
   final String image;
-  CategotyTitle({required this.image});
+  const CategotyTitle({super.key, required this.image});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(15.0), // Diminué de 20.0 à 15.0
-      margin: const EdgeInsets.only(right: 15.0), // Diminué de 20.0 à 15.0
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(10.0))),
-      width: 70.0, // Diminué de 90.0 à 70.0
-      height: 70.0, // Diminué de 90.0 à 70.0
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Image.asset(image,
-              width: 40.0,
-              height: 40.0,
-              fit: BoxFit.cover), // Diminué de 50.0 à 40.0
-          const Icon(Icons.arrow_forward, color: Colors.black),
-        ],
+    return GestureDetector(
+      onTap: () {},
+      child: Container(
+        padding: const EdgeInsets.all(15.0), // Diminué de 20.0 à 15.0
+        margin: const EdgeInsets.only(right: 15.0), // Diminué de 20.0 à 15.0
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(10.0))),
+        width: 70.0, // Diminué de 90.0 à 70.0
+        height: 70.0, // Diminué de 90.0 à 70.0
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Image.asset(image,
+                width: 40.0,
+                height: 40.0,
+                fit: BoxFit.cover), // Diminué de 50.0 à 40.0
+            const Icon(Icons.arrow_forward, color: Colors.black),
+          ],
+        ),
       ),
     );
   }

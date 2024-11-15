@@ -18,6 +18,8 @@ class _AddProductState extends State<AddProduct> {
   final ImagePicker _picker = ImagePicker();
   File? selectedImage;
   TextEditingController nameController = TextEditingController();
+  TextEditingController priceController = TextEditingController();
+  TextEditingController detailController = TextEditingController();
 
   Future getImage() async {
     try {
@@ -35,7 +37,10 @@ class _AddProductState extends State<AddProduct> {
   }
 
   uploadItem() async {
-    if (selectedImage != null && nameController.text.isNotEmpty) {
+    if (selectedImage != null &&
+        nameController.text.isNotEmpty &&
+        priceController.text.isNotEmpty &&
+        detailController.text.isNotEmpty) {
       String addId = randomAlphaNumeric(10);
       Reference firebaseStorageRef =
           FirebaseStorage.instance.ref().child("BlogImage").child(addId);
@@ -46,12 +51,16 @@ class _AddProductState extends State<AddProduct> {
       Map<String, dynamic> addProduct = {
         "imgUrl": downloadUrl,
         "name": nameController.text,
+        "price": priceController.text,
+        "detail": detailController.text,
       };
 
       await DatabaseService().addProduct(addProduct, value!).then((value) {
         setState(() {
           selectedImage = null;
-          nameController.text="";
+          nameController.clear();
+          priceController.clear();
+          detailController.clear();
         });
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -65,7 +74,8 @@ class _AddProductState extends State<AddProduct> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           backgroundColor: Colors.redAccent,
-          content: Text("Please select an image and enter a product name",
+          content: Text(
+              "Please select an image and fill in all the fields (name, price, detail)",
               style: TextStyle(fontSize: 20)),
         ),
       );
@@ -101,8 +111,11 @@ class _AddProductState extends State<AddProduct> {
           margin: const EdgeInsets.only(top: 20, left: 20, right: 20),
           child: Column(
             children: [
-              Text("Upload the Product Image",
-                  style: SupportWidget.lightTextFieldStyle()),
+              Padding(
+                padding: const EdgeInsets.only(right: 80),
+                child: Text("Upload the Product Image",
+                    style: SupportWidget.lightTextFieldStyle()),
+              ),
               const SizedBox(height: 20),
               selectedImage == null
                   ? GestureDetector(
@@ -121,21 +134,27 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
                     )
-                  : Material(
-                      elevation: 4.0,
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        height: 150,
-                        width: 150,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.black, width: 1.5),
-                          borderRadius: BorderRadius.circular(20),
+                  : Center(
+                      child: Material(
+                        elevation: 4.0,
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          height: 150,
+                          width: 150,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.black, width: 1.5),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Image.file(selectedImage!, fit: BoxFit.cover),
                         ),
-                        child: Image.file(selectedImage!, fit: BoxFit.cover),
                       ),
                     ),
               const SizedBox(height: 20),
-              Text("Product Name", style: SupportWidget.lightTextFieldStyle()),
+              Padding(
+                padding: const EdgeInsets.only(right: 160),
+                child: Text("Product Name",
+                    style: SupportWidget.lightTextFieldStyle()),
+              ),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -152,8 +171,55 @@ class _AddProductState extends State<AddProduct> {
                 ),
               ),
               const SizedBox(height: 20),
-              Text("Product Category",
-                  style: SupportWidget.lightTextFieldStyle()),
+              Padding(
+                padding: const EdgeInsets.only(right: 160),
+                child: Text("Product Price",
+                    style: SupportWidget.lightTextFieldStyle()),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFececf8),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: TextField(
+                  controller: priceController,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.only(right: 160),
+                child: Text("Product Detail",
+                    style: SupportWidget.lightTextFieldStyle()),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFececf8),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: TextField(
+                  maxLines: 6,
+                  controller: detailController,
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.only(right: 140),
+                child: Text("Product Category",
+                    style: SupportWidget.lightTextFieldStyle()),
+              ),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20),

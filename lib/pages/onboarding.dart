@@ -31,7 +31,7 @@ class _OnboardingState extends State<Onboarding> {
                       color: Colors.black),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20.0,
               ),
               Row(
