@@ -2,7 +2,10 @@ import 'package:shoppingapp/widget/support_widget.dart';
 import 'package:flutter/material.dart';
 
 class ProductDetail extends StatefulWidget {
-  const ProductDetail({super.key});
+  final String? image, name, detail, price;
+  const ProductDetail(
+      {this.detail, this.image, this.name, this.price, Key? key})
+      : super(key: key);
 
   @override
   State<ProductDetail> createState() => _ProductDetailState();
@@ -36,9 +39,12 @@ class _ProductDetailState extends State<ProductDetail> {
                   ),
                 ),
                 Center(
-                  child: Image.asset(
-                    'assets/images/headphone2.png',
+                  child: Image.network(
+                    widget.image ?? '',
                     height: 250,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Icon(Icons.broken_image, size: 250);
+                    },
                   ),
                 ),
               ],
@@ -54,16 +60,18 @@ class _ProductDetailState extends State<ProductDetail> {
                 ),
                 width: MediaQuery.of(context).size.width,
                 child: SingleChildScrollView(
-                  // Ajouté ici
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Headphone',
-                              style: SupportWidget.boldTextFieldStyle()),
-                          Text("\$300",
+                          Flexible(
+                            child: Text(widget.name ?? '',
+                                style: SupportWidget.boldTextFieldStyle(),
+                                overflow: TextOverflow.ellipsis),
+                          ),
+                          Text('\$' + (widget.price ?? ''),
                               style: const TextStyle(
                                   color: Color(0xfffd6f3e),
                                   fontSize: 28,
@@ -77,17 +85,18 @@ class _ProductDetailState extends State<ProductDetail> {
                             style: SupportWidget.categoryTextFieldStyle()),
                       ),
                       Text(
-                        'These headphones offer excellent sound quality, a comfortable design, and are easy to use. Bluetooth and wired compatible, they feature long battery life and intuitive controls for managing music and calls. With a one-year warranty, they are perfect for an optimal listening experience.',
+                        widget.detail ?? '',
+                        style: SupportWidget.lightTextFieldStyle(),
                       ),
-                      SizedBox(height: 20),
+                      const SizedBox(height: 20),
                       Container(
-                          padding: EdgeInsets.symmetric(vertical: 10),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
                           decoration: BoxDecoration(
                             color: const Color(0xfffd6f3e),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           width: MediaQuery.of(context).size.width,
-                          child: Center(
+                          child: const Center(
                             child: Text(
                               'Buy now',
                               style: TextStyle(

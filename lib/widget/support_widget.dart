@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class SupportWidget {
   static TextStyle boldTextFieldStyle() {
     return const TextStyle(
-        fontSize: 28.0, fontWeight: FontWeight.bold, color: Colors.black);
+        fontSize: 18.0, fontWeight: FontWeight.bold, color: Colors.black);
   }
 
   static TextStyle lightTextFieldStyle() {

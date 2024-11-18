@@ -86,10 +86,7 @@ class _AddProductState extends State<AddProduct> {
     'Watch',
     'Laptop',
     'Headphones',
-    'Shoes',
     'TV',
-    'Jewellery',
-    'Others'
   ];
 
   String? value;
