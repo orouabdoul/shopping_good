@@ -1,5 +1,10 @@
+import 'dart:convert';
+
+import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:shoppingapp/services/constant.dart';
 import 'package:shoppingapp/widget/support_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class ProductDetail extends StatefulWidget {
   final String? image, name, detail, price;
@@ -12,6 +17,8 @@ class ProductDetail extends StatefulWidget {
 }
 
 class _ProductDetailState extends State<ProductDetail> {
+  Map<String, dynamic>? paymentIntent;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -89,22 +96,27 @@ class _ProductDetailState extends State<ProductDetail> {
                         style: SupportWidget.lightTextFieldStyle(),
                       ),
                       const SizedBox(height: 20),
-                      Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          decoration: BoxDecoration(
-                            color: const Color(0xfffd6f3e),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          width: MediaQuery.of(context).size.width,
-                          child: const Center(
-                            child: Text(
-                              'Buy now',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold),
+                      GestureDetector(
+                        onTap: () {
+                          makePayment(widget.price ?? '');
+                        },
+                        child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            decoration: BoxDecoration(
+                              color: const Color(0xfffd6f3e),
+                              borderRadius: BorderRadius.circular(20),
                             ),
-                          ))
+                            width: MediaQuery.of(context).size.width,
+                            child: const Center(
+                              child: Text(
+                                'Buy now',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            )),
+                      )
                     ],
                   ),
                 ),
@@ -114,5 +126,98 @@ class _ProductDetailState extends State<ProductDetail> {
         ),
       ),
     );
+  }
+
+  Future<void> makePayment(String amount) async {
+    // Add your payment logic here
+    try {
+      // Create payment intent
+      paymentIntent = await createPaymentIntent(amount, 'usd');
+      await Stripe.instance
+          .initPaymentSheet(
+              paymentSheetParameters: SetupPaymentSheetParameters(
+            paymentIntentClientSecret: paymentIntent?['client_secret'],
+            style: ThemeMode.dark,
+            merchantDisplayName: 'Shopping App',
+          ))
+          .then((value) {});
+
+      // Display payment sheet
+      displayPaymentSheet();
+    } catch (e, s) {
+      print('Exception: $e, s: $s');
+    }
+  }
+
+  displayPaymentSheet() async {
+    try {
+      await Stripe.instance.presentPaymentSheet().then((value) {
+        showDialog(
+            context: context,
+            builder: (_) => const AlertDialog(
+                  title: Text('Payment Status'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.check_circle, color: Colors.green),
+                          Text('Payment Successful'),
+                        ],
+                      ),
+                    ],
+                  ),
+                ));
+        paymentIntent = null;
+      }).onError((error, stackTrace) {
+        print('Error: is ---> , stackTrace: $stackTrace');
+      });
+    } on StripeException catch (e) {
+      print('Error: is --->  $e');
+      showDialog(
+          context: context,
+          builder: (_) => const AlertDialog(
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.error, color: Colors.red),
+                        Text('Cancelled'),
+                      ],
+                    ),
+                  ],
+                ),
+              ));
+    } catch (e, s) {
+      print('$e');
+    }
+  }
+
+  createPaymentIntent(String amount, String currency) async {
+    try {
+      Map<String, dynamic> body = {
+        'amount': calculateAmount(amount),
+        'currency': currency,
+        'payment_method_types[]': 'card',
+      };
+
+      var response = await http.post(
+        Uri.parse('https://api.stripe.com/v1/payment_intents'),
+        headers: {
+          'Authorization': 'Bearer $secret',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: body,
+      );
+      return jsonDecode(response.body);
+    } catch (err) {
+      print('err charging user: ${err.toString()}');
+    }
+  }
+
+  calculateAmount(String amount) {
+    final calculatedAmount = (int.parse(amount) * 100).toInt();
+    return calculatedAmount.toString();
   }
 }
