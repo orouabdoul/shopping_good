@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shoppingapp/pages/category_products.dart';
+import 'package:shoppingapp/services/database.dart';
 import 'package:shoppingapp/services/shared_pref.dart';
 import 'package:shoppingapp/widget/support_widget.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  bool search = false;
   List<String> categories = [
     "assets/images/headphone_icon.png",
     "assets/images/laptop.png",
@@ -18,12 +21,47 @@ class _HomeState extends State<Home> {
     "assets/images/TV.png",
   ];
 
+  // ignore: non_constant_identifier_names
   List Categoryname = [
     "Headphones",
     "Laptop",
     "Watch",
     "TV",
   ];
+
+  var queryResultSet = [];
+  var tempSearchStore = [];
+
+  initiateSeach(value) {
+    if (value.length == 0) {
+      setState(() {
+        queryResultSet = [];
+        tempSearchStore = [];
+      });
+    }
+    setState(() {
+      search = true;
+    });
+
+    var capitalizedValue =
+        value.substring(0, 1).toUpperCase() + value.substring(1);
+    if (queryResultSet.isEmpty && value.lenght == 1) {
+      DatabaseService().search(value).then((QuerySnapshot docs) {
+        for (int i = 0; i < docs.docs.length; i++) {
+          queryResultSet.add(docs.docs[i].data());
+        }
+      });
+    } else {
+      tempSearchStore = [];
+      queryResultSet.forEach((element) {
+        if (element['updatedName'].startsWith(capitalizedValue)) {
+          setState(() {
+            tempSearchStore.add(element);
+          });
+        }
+      });
+    }
+  }
 
   String? name, image;
 
@@ -47,7 +85,7 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xfff2f2f2),
+      backgroundColor: const Color(0xfff2f2f2),
       body: name == null
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
@@ -64,7 +102,7 @@ class _HomeState extends State<Home> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Hey, " + name!,
+                              "Hey, ${name!}",
                               style: SupportWidget.boldTextFieldStyle(),
                             ),
                             Text("Good Morning",
@@ -88,29 +126,46 @@ class _HomeState extends State<Home> {
                       ),
                       width: MediaQuery.of(context).size.width,
                       child: TextField(
+                        onChanged: (value) {
+                          initiateSeach(value);
+                        },
                         decoration: InputDecoration(
                           border: InputBorder.none,
                           hintText: "Search products",
                           hintStyle: SupportWidget.lightTextFieldStyle(),
-                          prefixIcon: Icon(Icons.search, color: Colors.black),
+                          prefixIcon:
+                              const Icon(Icons.search, color: Colors.black),
                         ),
                       ),
                     ),
                     const SizedBox(
                       height: 10.0,
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text("Categories",
-                            style: SupportWidget.categoryTextFieldStyle()),
-                        const Text("See all",
-                            style: TextStyle(
-                                color: Color(0xfffd6f3e),
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold)),
-                      ],
-                    ),
+                    search
+                        ? ListView(
+                            padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+                            primary: false,
+                            shrinkWrap: true,
+                            children: tempSearchStore.map((element) {
+                              return buildResultCard(element);
+                            }
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(right: 10.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("Categories",
+                                    style:
+                                        SupportWidget.categoryTextFieldStyle()),
+                                const Text("See all",
+                                    style: TextStyle(
+                                        color: Color(0xfffd6f3e),
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                          ),
                     const SizedBox(
                       height: 10.0,
                     ),
@@ -124,7 +179,7 @@ class _HomeState extends State<Home> {
                               color: Color(0xfffd6f3e),
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10.0))),
-                          child: Center(
+                          child: const Center(
                             child: Text("All",
                                 style: TextStyle(
                                     fontSize: 18.0,
@@ -133,7 +188,7 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         Expanded(
-                          child: Container(
+                          child: SizedBox(
                             height: 100.0,
                             child: ListView.builder(
                               padding: EdgeInsets.zero,
@@ -168,7 +223,7 @@ class _HomeState extends State<Home> {
                     const SizedBox(
                       height: 10.0,
                     ),
-                    Container(
+                    SizedBox(
                       height: 200,
                       child: ListView(
                         shrinkWrap: true,
@@ -204,7 +259,7 @@ class _HomeState extends State<Home> {
                                       Container(
                                           padding: const EdgeInsets.all(5.0),
                                           decoration: BoxDecoration(
-                                            color: Color(0xfffd6f3e),
+                                            color: const Color(0xfffd6f3e),
                                             borderRadius:
                                                 BorderRadius.circular(8.0),
                                           ),
@@ -248,7 +303,7 @@ class _HomeState extends State<Home> {
                                       Container(
                                           padding: const EdgeInsets.all(5.0),
                                           decoration: BoxDecoration(
-                                            color: Color(0xfffd6f3e),
+                                            color: const Color(0xfffd6f3e),
                                             borderRadius:
                                                 BorderRadius.circular(8.0),
                                           ),
@@ -293,7 +348,7 @@ class _HomeState extends State<Home> {
                                       Container(
                                           padding: const EdgeInsets.all(5.0),
                                           decoration: BoxDecoration(
-                                            color: Color(0xfffd6f3e),
+                                            color: const Color(0xfffd6f3e),
                                             borderRadius:
                                                 BorderRadius.circular(8.0),
                                           ),
@@ -315,6 +370,25 @@ class _HomeState extends State<Home> {
               ),
             ),
     );
+  }
+
+
+    Widget buildResultCard(BuildContext context) {
+    return  Container(
+      height: 100,
+      child: Row(
+        children: [
+          Image.network(data["Image"],
+              width: 50.0, height: 50.0, fit: BoxFit.cover),
+          Text(
+            data["Name"],
+            style: SupportWidget.categoryTextFieldStyle(),
+          ),
+        ],
+      ),
+    );
+   
+  
   }
 }
 
@@ -352,4 +426,7 @@ class CategotyTitle extends StatelessWidget {
       ),
     );
   }
+
+ 
+
 }

@@ -26,6 +26,7 @@ class _LoginState extends State<Login> {
           email: emailController.text,
           password: passwordController.text,
         );
+        // ignore: use_build_context_synchronously
         Navigator.push(context,
             MaterialPageRoute(builder: (context) => const BottomNavigation()));
       } on FirebaseAuthException catch (e) {

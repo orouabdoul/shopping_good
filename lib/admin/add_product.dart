@@ -47,15 +47,21 @@ class _AddProductState extends State<AddProduct> {
 
       final UploadTask task = firebaseStorageRef.putFile(selectedImage!);
       var downloadUrl = await (await task).ref.getDownloadURL();
+      String firstletter = nameController.text.substring(0, 1).toUpperCase();
 
       Map<String, dynamic> addProduct = {
         "imgUrl": downloadUrl,
+        "searchKey": firstletter,
+        "updatedName": nameController.text.toLowerCase(),
         "name": nameController.text,
         "price": priceController.text,
         "detail": detailController.text,
       };
 
-      await DatabaseService().addProduct(addProduct, value!).then((value) {
+      await DatabaseService()
+          .addProduct(addProduct, value!)
+          .then((value) async {
+        await DatabaseService().addAllProducts(addProduct);
         setState(() {
           selectedImage = null;
           nameController.clear();

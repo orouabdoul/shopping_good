@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:shoppingapp/services/constant.dart';
+import 'package:shoppingapp/services/database.dart';
+import 'package:shoppingapp/services/shared_pref.dart';
 import 'package:shoppingapp/widget/support_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -17,6 +19,26 @@ class ProductDetail extends StatefulWidget {
 }
 
 class _ProductDetailState extends State<ProductDetail> {
+  String? name, mail, image;
+
+  getthesharedpreference() async {
+    name = await SharedPrefService.getUserName();
+    mail = await SharedPrefService.getUserEmail();
+    image = await SharedPrefService.getUserImage();
+    setState(() {});
+  }
+
+  ontheload() async {
+    await getthesharedpreference();
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    ontheload();
+  }
+
   Map<String, dynamic>? paymentIntent;
 
   @override
@@ -151,11 +173,20 @@ class _ProductDetailState extends State<ProductDetail> {
 
   displayPaymentSheet() async {
     try {
+      Map<String, dynamic> orderInfoMap = {
+        "Product": widget.name,
+        "Price": widget.price,
+        "Name": name,
+        "Email": mail,
+        "Image": image,
+         "ProductImage": widget.image,
+         "Status": "on the way",
+      };
+      await DatabaseService().orderDetails(orderInfoMap);
       await Stripe.instance.presentPaymentSheet().then((value) {
         showDialog(
             context: context,
             builder: (_) => const AlertDialog(
-                  title: Text('Payment Status'),
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

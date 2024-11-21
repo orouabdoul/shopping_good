@@ -4,14 +4,16 @@ import 'package:shoppingapp/pages/product_detail.dart';
 import 'package:shoppingapp/services/database.dart';
 import 'package:shoppingapp/widget/support_widget.dart';
 
+// ignore: must_be_immutable
 class CategoryProducts extends StatefulWidget {
   String? category;
-  CategoryProducts({required this.category});
+  CategoryProducts({super.key, required this.category});
   @override
   State<CategoryProducts> createState() => _CategoryProductsState();
 }
 
 class _CategoryProductsState extends State<CategoryProducts> {
+  // ignore: non_constant_identifier_names
   Stream? CategoryStream;
 
   getontheload() async {
@@ -32,7 +34,7 @@ class _CategoryProductsState extends State<CategoryProducts> {
           return snapshot.hasData
               ? GridView.builder(
                   padding: EdgeInsets.zero,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       childAspectRatio: 0.6,
                       mainAxisSpacing: 10.0,
@@ -50,7 +52,7 @@ class _CategoryProductsState extends State<CategoryProducts> {
                       ),
                       child: Column(
                         children: [
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           Image.network(ds["imgUrl"],
                               width: 120.0, height: 120.0, fit: BoxFit.cover),
                           const SizedBox(height: 10),
@@ -61,6 +63,7 @@ class _CategoryProductsState extends State<CategoryProducts> {
                           const Spacer(),
                           Row(
                             children: [
+                              // ignore: prefer_interpolation_to_compose_strings
                               Text("\$" + ds["price"],
                                   style: const TextStyle(
                                       color: Color(0xfffd6f3e),
@@ -82,7 +85,7 @@ class _CategoryProductsState extends State<CategoryProducts> {
                                 child: Container(
                                     padding: const EdgeInsets.all(5.0),
                                     decoration: BoxDecoration(
-                                      color: Color(0xfffd6f3e),
+                                      color: const Color(0xfffd6f3e),
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
                                     child: const Icon(
