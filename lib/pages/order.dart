@@ -62,7 +62,7 @@ class _OrderState extends State<Order> {
                                   width: 120.0,
                                   height: 120.0,
                                   fit: BoxFit.cover),
-                              const SizedBox(width: 30),
+                              const SizedBox(width: 15),
                               Padding(
                                 padding: const EdgeInsets.only(right: 10),
                                 child: Column(
@@ -84,7 +84,7 @@ class _OrderState extends State<Order> {
                                       'Status :' + ds["Status"],
                                       style: const TextStyle(
                                           color: Color(0xfffd6f3e),
-                                          fontSize: 23,
+                                          fontSize: 18,
                                           fontWeight: FontWeight.bold),
                                     ),
                                   ],

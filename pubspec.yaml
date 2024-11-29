@@ -46,6 +46,7 @@ dependencies:
   permission_handler: ^11.3.1
   flutter_stripe: ^11.3.0
   http: ^1.2.2
+  appcheck: ^1.5.2
 
 dev_dependencies:
   flutter_test:

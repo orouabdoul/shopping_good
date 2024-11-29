@@ -52,7 +52,7 @@ class _AddProductState extends State<AddProduct> {
       Map<String, dynamic> addProduct = {
         "imgUrl": downloadUrl,
         "searchKey": firstletter,
-        "updatedName": nameController.text.toLowerCase(),
+        "updatedName": nameController.text.toUpperCase(),
         "name": nameController.text,
         "price": priceController.text,
         "detail": detailController.text,
