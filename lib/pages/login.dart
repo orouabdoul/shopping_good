@@ -110,23 +110,6 @@ class _LoginState extends State<Login> {
                     passwordController,
                     obscureText: true),
                 const SizedBox(height: 20),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: GestureDetector(
-                    onTap: () {
-                      // Logique pour le mot de passe oublié
-                    },
-                    child: const Text(
-                      'Forgot password?',
-                      style: TextStyle(
-                        color: Colors.green,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
                 GestureDetector(
                   onTap: () {
                     if (_formKey.currentState!.validate()) {

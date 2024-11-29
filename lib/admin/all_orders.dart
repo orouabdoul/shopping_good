@@ -126,14 +126,19 @@ class _AllOrdersState extends State<AllOrders> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        margin: const EdgeInsets.only(left: 20, right: 20),
-        child: Column(
-          children: [
-            Center(
+      body: SafeArea(
+        child: Container(
+          margin: const EdgeInsets.only(left: 20, right: 20),
+          child: Column(
+            children: [
+              Center(
+                  child: Padding(
+                padding: const EdgeInsets.only(top: 20),
                 child: Text('All Orders',
-                    style: SupportWidget.boldTextFieldStyle())),
-          ],
+                    style: SupportWidget.boldTextFieldStyle()),
+              )),
+            ],
+          ),
         ),
       ),
     );
