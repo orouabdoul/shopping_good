@@ -12,10 +12,9 @@ class _OnboardingState extends State<Onboarding> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 234, 235, 231),
-      body: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.only(top: 50.0),
+      backgroundColor: const Color.fromARGB(255, 250, 251, 248),
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -27,7 +26,7 @@ class _OnboardingState extends State<Onboarding> {
                 child: Text(
                   "Explore\nthe best\nproducts",
                   style: TextStyle(
-                      fontSize: 20.0,
+                      fontSize: 25.0,
                       fontWeight: FontWeight.bold,
                       color: Colors.black),
                 ),
