@@ -6,9 +6,11 @@ import 'package:shoppingapp/pages/onboarding.dart';
 import 'package:shoppingapp/services/constant.dart';
 
 void main() async {
-  runApp(const MyApp());
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Set Stripe key before using Stripe features
   Stripe.publishableKey = publishablekey;
+
   // Initialize Firebase
   if (kIsWeb) {
     await Firebase.initializeApp(
@@ -24,6 +26,8 @@ void main() async {
   } else {
     await Firebase.initializeApp();
   }
+
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
