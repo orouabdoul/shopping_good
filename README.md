@@ -15,7 +15,7 @@ A mobile shop for electronics (headphones, watches, laptops, TVs) built with Flu
 **Customer app**
 - Onboarding, sign up and login (Firebase Authentication)
 - Home with categories, product search and product pages
-- Card payment with Stripe (test mode)
+- Card payment with Stripe (test mode), secret key kept on the server
 - Orders list with delivery status, profile, log out and account deletion
 
 **Admin space**
@@ -29,7 +29,7 @@ A mobile shop for electronics (headphones, watches, laptops, TVs) built with Flu
 |---|---|
 | App | Flutter · Dart |
 | Backend | Firebase Authentication · Cloud Firestore · Firebase Storage |
-| Payments | Stripe (`flutter_stripe`) |
+| Payments | Stripe (`flutter_stripe`) · Laravel endpoint for PaymentIntents |
 | Other | Shared Preferences, image picker, curved bottom navigation |
 
 ## Project structure
@@ -42,18 +42,25 @@ lib/
   widget/     shared styles
 ```
 
+## Secure payments
+
+The Stripe secret key is never stored in the app or in this repository:
+
+- The app reads the publishable key and the server URL at build time (`--dart-define-from-file=env.json`).
+- A small Laravel endpoint ([`server/`](server/)) creates the PaymentIntent with the secret key and returns only its `client_secret`.
+
 ## Run it locally
 
 ```bash
+cp env.example.json env.json   # add your Stripe publishable key and server URL
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=env.json
 ```
 
-You need your own Firebase project (`google-services.json`) and Stripe test keys.
+You also need your own Firebase project (`google-services.json`) and the payment endpoint described in [`server/README.md`](server/README.md).
 
 ## Known limits of this MVP
 
-- The Stripe payment intent is created from the app. In production, this call must move to a backend (for example a Cloud Function), so the secret key never ships with the app.
 - Search matches on the first letter of the product name.
 
 ## More
