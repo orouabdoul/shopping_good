@@ -1,4 +1,10 @@
-String publishablekey =
-    "pk_test_51QMXe8HDwHZYB7ZuK0ls7RDyHmF7B5vXbCczYalZAmiun9YYYJHDaAK4UTX3zv4IoFlNc5GfdwZsmIP8KGPoKqHI00kBi7InZk";
-String secret =
-    "sk_test_51QMXe8HDwHZYB7ZuxG6cRL3G8qZbqRWwUY0V8AZXSo5poWmZ8ueOcIiMAcOI9tjV3g2yCaqAvaUtUTRg4UH6o1Jx00lg6tKRu5";
+// Stripe keys are never written in the code.
+//
+// The publishable key and the payment server URL are passed at build time:
+//   flutter run --dart-define-from-file=env.json
+// (copy env.example.json to env.json; env.json is ignored by Git)
+//
+// The secret key lives only on the payment server (see server/README.md),
+// never in the app.
+const String publishablekey = String.fromEnvironment('STRIPE_PUBLISHABLE_KEY');
+const String paymentApiUrl = String.fromEnvironment('PAYMENT_API_URL');
