@@ -227,19 +227,19 @@ class _ProductDetailState extends State<ProductDetail> {
 
   createPaymentIntent(String amount, String currency) async {
     try {
-      Map<String, dynamic> body = {
-        'amount': calculateAmount(amount),
-        'currency': currency,
-        'payment_method_types[]': 'card',
-      };
-
+      // The secret key never ships with the app: our own server creates
+      // the PaymentIntent and returns only its client_secret.
+      // See server/README.md.
       var response = await http.post(
-        Uri.parse('https://api.stripe.com/v1/payment_intents'),
+        Uri.parse('$paymentApiUrl/payment-intent'),
         headers: {
-          'Authorization': 'Bearer $secret',
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
-        body: body,
+        body: jsonEncode({
+          'amount': calculateAmount(amount),
+          'currency': currency,
+        }),
       );
       return jsonDecode(response.body);
     } catch (err) {
